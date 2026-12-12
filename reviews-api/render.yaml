@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: strideassist-reviews
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_KEY
+        sync: false
+      - key: ALLOWED_ORIGIN
+        value: https://strideassist.github.io
+      - key: AUTO_APPROVE
+        value: "true"
